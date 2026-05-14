@@ -1177,12 +1177,11 @@ export let ComboboxInput = defineComponent({
         case Keys.Tab:
           isTyping.value = false
           if (api.comboboxState.value !== ComboboxStates.Open) return
-          if (
-            api.mode.value === ValueMode.Single &&
-            api.activationTrigger.value !== ActivationTrigger.Focus
-          ) {
-            api.selectActiveOption()
-          }
+          // Auto-select-on-Tab (selectActiveOption when activationTrigger
+          // !== Focus) is intentionally removed in this fork. Hovering or
+          // focus-opening leaves an option visually active, but Tab must
+          // never commit it. Only Enter (explicit selection) or a mouse
+          // click should commit a value.
           api.closeCombobox()
           break
       }
@@ -1239,11 +1238,11 @@ export let ComboboxInput = defineComponent({
           clear()
         }
 
-        // We do have a value, so let's select the active option, unless we were just going through
-        // the form and we opened it due to the focus event.
-        else if (api.activationTrigger.value !== ActivationTrigger.Focus) {
-          api.selectActiveOption()
-        }
+        // Auto-select-on-blur (selectActiveOption when activationTrigger
+        // !== Focus) is intentionally removed in this fork. Losing focus
+        // must never commit an option that the user only hovered over or
+        // that became active because of the open-on-focus behavior. Only
+        // Enter or a mouse click should commit a value.
       }
 
       return api.closeCombobox()
