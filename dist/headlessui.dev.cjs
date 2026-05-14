@@ -2819,9 +2819,6 @@ var ComboboxInput = (0, import_vue14.defineComponent)({
           isTyping.value = false;
           if (api.comboboxState.value !== 0 /* Open */)
             return;
-          if (api.mode.value === 0 /* Single */ && api.activationTrigger.value !== 1 /* Focus */) {
-            api.selectActiveOption();
-          }
           api.closeCombobox();
           break;
       }
@@ -2851,8 +2848,6 @@ var ComboboxInput = (0, import_vue14.defineComponent)({
       if (api.mode.value === 0 /* Single */) {
         if (api.nullable.value && api.value.value === null) {
           clear();
-        } else if (api.activationTrigger.value !== 1 /* Focus */) {
-          api.selectActiveOption();
         }
       }
       return api.closeCombobox();
